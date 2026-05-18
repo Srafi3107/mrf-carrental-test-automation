@@ -1,0 +1,21 @@
+Positive Scenarios (Happy Path)
+Valid Admin Login: Enter a valid admin username and password. Verify successful redirect to the /admin dashboard.
+Valid Customer Login: Enter a valid customer username and password. Verify successful redirect to the /dashboard.
+Case Sensitivity (Username): Enter a valid username with mixed casing (if your system is case-insensitive for usernames) and a valid password. Verify successful login.
+Negative Scenarios
+Invalid Username: Enter an unregistered username and a valid password. Verify the "Invalid username or password" toast error appears.
+Invalid Password: Enter a valid username but an incorrect password. Verify the "Invalid username or password" toast error appears.
+Both Invalid: Enter an invalid username and an invalid password. Verify the error message.
+Case Sensitivity (Password): Enter a valid username and the correct password but in the wrong case (e.g., PASSword instead of password). Verify login fails.
+Empty Username: Leave the username field blank and enter a valid password. Verify the "Username is required" validation message.
+Empty Password: Enter a valid username and leave the password field blank. Verify the "Password is required" validation message.
+Both Fields Empty: Click the login button without entering any data. Verify validation errors for both fields.
+Locked Account: Enter credentials for an account that has been locked (e.g., after 5 failed attempts). Verify the "Account is locked out" message.
+Unverified Account: Enter credentials for a newly registered account that hasn't verified their email yet. Verify the "Please verify your email" message.
+Edge Cases & Boundary Testing
+Trailing Spaces in Username: Enter a valid username with trailing spaces (e.g., "john_doe ") and a valid password. (Usually, the system should trim this and allow login, or explicitly reject it depending on your requirements).
+Trailing Spaces in Password: Enter a valid username and the valid password with an accidental trailing space. Verify login fails (passwords should strictly evaluate spaces).
+Maximum Length Exceeded: Enter an extremely long string (e.g., 200+ characters) in the username or password field. Verify the system handles it gracefully without crashing (should show a validation error).
+Security Scenarios
+SQL Injection: Enter an SQL injection payload in the username field (e.g., admin' OR 1=1 --) and a random password. Verify login fails and the system is not compromised.
+Cross-Site Scripting (XSS): Enter a basic XSS script in the username field (e.g., <script>alert('hack')</script>). Verify the script does not execute and login fails.
